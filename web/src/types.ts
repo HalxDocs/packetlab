@@ -60,13 +60,72 @@ export interface TraceResult {
   records: number
 }
 
-export interface TraceScenario {
+export interface ScenarioInterface {
+  id: string
+  address: string
+}
+
+export interface ScenarioRoute {
+  network: string
+  nextHop?: string
+  interface: string
+  metric?: number
+}
+
+export interface ScenarioNode {
+  id: string
+  kind: string
+  name?: string
+  down?: boolean
+  interfaces: ScenarioInterface[]
+  routes?: ScenarioRoute[]
+}
+
+export interface ScenarioLink {
+  id: string
+  a: string
+  b: string
+  delayMs: number
+  bandwidthBps?: number
+  queueLimit?: number
+  down?: boolean
+}
+
+export interface ScenarioAction {
+  atMs: number
+  kind: string
+  from: string
+  to: string
+  count?: number
+  intervalMs?: number
+  ttl?: number
+}
+
+export interface ScenarioFile {
   schemaVersion: string
   id: string
   name: string
   description?: string
   seed: number
+  nodes: ScenarioNode[]
+  links: ScenarioLink[]
+  actions?: ScenarioAction[]
 }
+
+export interface ValidateResponse {
+  ok: boolean
+  scenario: string
+  nodes: number
+  links: number
+  actions: number
+}
+
+export interface ApiErrorBody {
+  error: string
+  problems?: string[]
+}
+
+export interface TraceScenario extends ScenarioFile {}
 
 export interface TraceBundle {
   schemaVersion: string
