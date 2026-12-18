@@ -62,3 +62,20 @@ only interaction accent. Green is reserved for successful outcomes (delivery,
 echo reply, link up). Red appears only for a failure reason, so a dropped packet
 reads as a drop rather than decoration. The workbench is desktop-first and
 assumes a 1120 px minimum width.
+
+## Interactive lab
+
+The sidebar's **+ New experiment** button opens a scenario editor. Use it to
+edit a scenario JSON, validate it, and run it through the HTTP API. The API
+must be running; start it with `make serve` from the repository root.
+
+The editor supports:
+
+- **Format** — re-indent the JSON.
+- **Validate** — call `POST /api/validate`.
+- **Run simulation** (or Ctrl/Cmd + Enter) — call `POST /api/simulate` and load
+  the returned trace bundle in the workbench.
+- **Reset** — restore the initial scenario.
+- **Download** — write the current scenario JSON to a file.
+
+See [../docs/api.md](../docs/api.md) and [../docs/lab.md](../docs/lab.md).
