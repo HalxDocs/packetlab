@@ -3,9 +3,10 @@ import { SCENARIOS } from '../scenarios'
 interface Props {
   active: string
   onSelect: (id: string) => void
+  onOpenLab: () => void
 }
 
-export function ScenarioPicker({ active, onSelect }: Props) {
+export function ScenarioPicker({ active, onSelect, onOpenLab }: Props) {
   return (
     <aside className="sidebar">
       <section className="side-section">
@@ -27,6 +28,15 @@ export function ScenarioPicker({ active, onSelect }: Props) {
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          className="scenario-item"
+          onClick={onOpenLab}
+          aria-label="Open scenario editor"
+        >
+          <span className="scenario-item-name">+ New experiment</span>
+          <span className="scenario-item-blurb">Edit a scenario and run it</span>
+        </button>
       </section>
 
       <section className="side-section">
