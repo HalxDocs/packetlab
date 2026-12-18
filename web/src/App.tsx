@@ -4,6 +4,7 @@ import { EventTimeline } from './components/EventTimeline'
 import { Header } from './components/Header'
 import { PacketInspector } from './components/PacketInspector'
 import { ScenarioPicker } from './components/ScenarioPicker'
+import { ScenarioEditor } from './components/ScenarioEditor'
 import { TopologyCanvas } from './components/TopologyCanvas'
 import { useReplay } from './hooks/useReplay'
 import { loadTrace } from './lib/api'
@@ -18,10 +19,14 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [filter, setFilter] = useState<Filter>('all')
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null)
+  const [editorOpen, setEditorOpen] = useState(false)
 
   const replay = useReplay(bundle?.records.length ?? 0, scenarioId)
 
   useEffect(() => {
+    if (scenarioId === 'custom') {
+      return
+    }
     const controller = new AbortController()
     setLoading(true)
     setError(null)
@@ -90,6 +95,7 @@ export default function App() {
             setScenarioId(id)
           }
         }}
+        onOpenLab={() => setEditorOpen(true)}
       />
       <TopologyCanvas
         bundle={bundle}
@@ -112,6 +118,17 @@ export default function App() {
         onSelect={selectEvent}
         controls={<Controls replay={replay} total={bundle.records.length} />}
       />
+      {editorOpen ? (
+        <ScenarioEditor
+          initial={bundle?.scenario}
+          onRun={(next) => {
+            setBundle(next)
+            setScenarioId('custom')
+            setEditorOpen(false)
+          }}
+          onClose={() => setEditorOpen(false)}
+        />
+      ) : null}
     </div>
   )
 }
