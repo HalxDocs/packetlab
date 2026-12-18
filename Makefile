@@ -2,7 +2,7 @@ GO      ?= go
 BIN     := bin/packetlab
 SCENARIOS := scenarios
 
-.PHONY: all build test test-race cover fmt vet check run traces web-install web-build web-test clean
+.PHONY: all build test test-race cover fmt vet check run traces serve lab web-install web-build web-test clean
 
 all: build
 
@@ -29,6 +29,12 @@ check: fmt vet test
 
 run: build
 	./$(BIN) run $(SCENARIOS)/two-hosts-one-router.json
+
+serve: build
+	./$(BIN) serve --addr 127.0.0.1:8080 --web web/dist
+
+lab: build web-build
+	./$(BIN) serve --addr 127.0.0.1:8080 --web web/dist
 
 # Render every scenario into a self-contained trace bundle for the web UI.
 traces: build
