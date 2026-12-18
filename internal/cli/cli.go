@@ -40,6 +40,8 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		return validateCommand(args[1:], stdout, stderr)
 	case "trace":
 		return traceCommand(args[1:], stdout, stderr)
+	case "serve":
+		return serveCommand(args[1:], stdout, stderr)
 	case "version", "--version", "-v":
 		fmt.Fprintf(stdout, "packetlab %s\n", Version)
 		return ExitOK
@@ -60,6 +62,7 @@ Usage:
   packetlab run [--json] [--limit N] <scenario.json>
   packetlab validate <scenario.json>
   packetlab trace [--limit N] <scenario.json>
+  packetlab serve [--addr addr] [--web dir]
   packetlab version
   packetlab help
 
@@ -67,6 +70,7 @@ Commands:
   run       Run a scenario and print its event trace
   validate  Validate a scenario without running it
   trace     Emit a JSON bundle for the web viewer
+  serve     Start the HTTP simulation API and optional web assets
   version   Print the version
 `)
 }
