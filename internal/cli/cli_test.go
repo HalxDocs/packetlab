@@ -37,7 +37,7 @@ func TestHelp(t *testing.T) {
 	if code != ExitOK {
 		t.Fatalf("exit = %d", code)
 	}
-	for _, want := range []string{"Usage:", "run", "validate", "trace"} {
+	for _, want := range []string{"Usage:", "run", "validate", "trace", "serve"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("help missing %q", want)
 		}
