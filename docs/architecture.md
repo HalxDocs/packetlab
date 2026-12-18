@@ -76,9 +76,12 @@ A scheduled transmission is not a delivery. The log distinguishes
 
 ## Transport
 
-The CLI is the first transport. A future HTTP/WebSocket adapter will reuse the
-same `session.Session` API and stream `eventlog.Record` values to the browser.
-Schemas are versioned so saved scenarios and recorded traces stay readable.
+The CLI is the first transport. The HTTP API is the second: `packetlab serve`
+exposes `/api/validate` and `/api/simulate` as thin adapters over the same
+scenario loading, engine execution, and trace bundle assembly as the CLI.
+The web dev server proxies `/api/*` to the API, and the built web app can be
+served by the same process with `--web`. Schemata are versioned so saved
+scenarios and recorded traces stay readable.
 
 ## Related documents
 
@@ -87,3 +90,5 @@ Schemas are versioned so saved scenarios and recorded traces stay readable.
 - [ADR 0001: discrete-event simulation](decisions/0001-discrete-event-simulation.md)
 - [ADR 0002: engine owns network truth](decisions/0002-engine-owns-network-truth.md)
 - [ADR 0003: stable event ordering](decisions/0003-stable-event-ordering.md)
+- [API](api.md)
+- [Interactive lab](lab.md)
