@@ -34,6 +34,18 @@ jobs:
       - name: Build
         run: go build ./...
 
+      - name: API smoke
+        run: |
+          go build -o /tmp/packetlab ./cmd/packetlab
+          /tmp/packetlab serve --addr 127.0.0.1:18080 --web "" &
+          pid=$!
+          trap 'kill $pid' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:18080/api/health; then break; fi
+            sleep 0.25
+          done
+          curl -fsS -X POST -H 'Content-Type: application/json' --data-binary @scenarios/two-hosts-one-router.json http://127.0.0.1:18080/api/simulate | grep -q '"delivered":2'
+
       - name: Golden traces
         run: go test ./internal/scenario -run TestGoldenTraces
 
