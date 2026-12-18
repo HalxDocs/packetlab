@@ -71,6 +71,18 @@ Open `http://localhost:5173`. Re-run `make traces` after changing a scenario or
 the engine. See [web/README.md](web/README.md) for the build, test, and design
 details.
 
+The web workbench can also run custom scenarios through the HTTP API. Start
+the full stack with:
+
+```bash
+make lab
+```
+
+Then open `http://127.0.0.1:8080`. The sidebar's **+ New experiment** button
+opens a scenario editor that can validate and run a scenario without touching
+the static trace bundles. See [docs/api.md](docs/api.md) and
+[docs/lab.md](docs/lab.md).
+
 ## What PacketLab models
 
 - A virtual clock and a stable priority queue of events ordered by
